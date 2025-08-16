@@ -185,7 +185,7 @@ def main():
                 st.cache_data.clear()
             except Exception as e:
                 st.error(f"Vehicle scraping failed: {e}")
-                print(traceback.format_exc())
+                # print(traceback.format_exc())
 
         if st.button("Scrape Manufacturer Data"):
             try:
@@ -196,7 +196,7 @@ def main():
                 st.cache_data.clear()
             except Exception as e:
                 st.error(f"Manufacturer scraping failed: {e}")
-                print(traceback.format_exc())
+                # print(traceback.format_exc())
 
     # ---------- Load data ----------
     with st.spinner("Loading data and preparing dashboard..."):
@@ -255,7 +255,7 @@ def main():
 
         # ---------- KPI row ----------
         total_reg = int(filtered_df["registrations"].sum())
-        print(total_reg,"ddfe")
+        # print(total_reg,"ddfe")
         yoy_cat = yoy_growth_by_category(filtered_df)
         latest_year = filtered_df["year"].max()
         prev_year = filtered_df["year"].min() if latest_year == filtered_df["year"].min() else latest_year - 1

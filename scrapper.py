@@ -27,13 +27,13 @@ def scrape_and_store_data():
     
     # Scrape manufacturer data
     manufacturer_data = get_manufacture_data()
-    store_manufacturer_data(manufacturer_data)
+    # store_manufacturer_data(manufacturer_data)
 
 def scrape_vehicle_data():
     """Scrape vehicle type-wise registration data"""
     print("Starting vehicle type data scraping...")
     all_data = []
-    
+    execute_query(DELETE_ALL_VEHICLE_DATA)
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True)
         context = browser.new_context()
@@ -62,7 +62,6 @@ def scrape_vehicle_data():
             # Loop through all pages for this year
             while True:
                 page_data = extract_vehicle_table_data(page, year)
-                print(page_data,"dd")
                 all_data.extend(page_data)
                 
                 # Check if "Next" button is disabled
@@ -83,7 +82,7 @@ def scrape_vehicle_data():
 
 def get_manufacture_data():
     all_data = []
-
+    execute_query(DELETE_ALL_MANUFACTURE_DATA)
     def scrape_year(year):
         nonlocal all_data
         with sync_playwright() as playwright:
