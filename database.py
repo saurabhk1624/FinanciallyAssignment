@@ -3,6 +3,8 @@ from mysql.connector import Error
 import os
 import pandas as pd
 
+from queries import INSERT_VEHICLE_CLASS_FIXTURE
+
 
 DB_CONFIG = {
     'host': os.getenv('DB_HOST', 'db'),
@@ -46,6 +48,23 @@ def execute_query(query, params=None, many=False):
         if conn and conn.is_connected():
             cursor.close()
             conn.close()
+
+def load_vehicle_class_fixture():
+    """Insert vehicle class dropdown values only if table is empty."""
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute("SELECT COUNT(*) FROM dropdown")
+    count = cursor.fetchone()[0]
+    if count == 0:
+        print("Loading vehicle class fixture into dropdown table...")
+        for _ in cursor.execute(INSERT_VEHICLE_CLASS_FIXTURE, multi=True):
+            pass
+        conn.commit()
+        print("✅ Vehicle class fixture inserted.")
+    else:
+        print("ℹ️ Vehicle class fixture already exists, skipping.")
+    cursor.close()
+    conn.close()
 
 def fetch_data(query, params=None):
     """Fetch data from the database (SELECT queries)"""
