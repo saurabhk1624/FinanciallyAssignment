@@ -244,4 +244,4 @@ def parse_number(value: str) -> int:
     return int(value)
 
 if __name__ == "__main__":
-    scrape_vehicle_data()
+    scrape_and_store_data()
