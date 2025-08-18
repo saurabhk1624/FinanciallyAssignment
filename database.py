@@ -53,7 +53,7 @@ def load_vehicle_class_fixture():
     """Insert vehicle class dropdown values only if table is empty."""
     conn = get_db_connection()
     cursor = conn.cursor()
-    cursor.execute("SELECT COUNT(*) FROM dropdown WHERE name = %s", ("VEHICLE CLASS",))
+    cursor.execute("SELECT COUNT(*) FROM dropdown WHERE value = %s", ("VEHICLE CLASS",))
     count = cursor.fetchone()[0]
     if count == 0:
         print("Loading vehicle class fixture into dropdown table...")

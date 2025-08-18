@@ -168,7 +168,6 @@ def month_num_to_name(num: int):
 
 def main():
     # Ensure schema exists
-    create_tables()
 
     st.title("🚗 Vehicle Registration Dashboard")
     st.caption("Investor-focused insights on vehicle registrations (type-wise & manufacturer-wise).")
@@ -453,6 +452,6 @@ def main():
         """)
 
 if __name__ == "__main__":
-    # Ensure dropdown fixture (e.g., VEHICLE CLASS) is loaded once
+    create_tables()
     load_vehicle_class_fixture()
     main()

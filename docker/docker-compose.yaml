@@ -16,7 +16,7 @@ services:
       - ../data:/app/data
       - ../:/app
 
-    command: /bin/sh -c "while sleep 1000; do :; done"
+    command: streamlit run main.py --server.address=0.0.0.0 --server.port=8501
 
   db:
     image: mysql:8.0
